@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Martínez - Menú Digital & Brunch</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #12140F; /* Fondo oscuro elegante para resaltar el mockup en desktop */
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Paleta de colores personalizada */
+        :root {
+            --color-crema: #F9F6F0;
+            --color-musgo: #3B4D3A;
+            --color-musgo-light: #526B51;
+            --color-carbón: #242921;
+            --color-arena: #E7E3D4;
+        }
+
+        /* Contenedor simulador móvil */
+        .mobile-viewport {
+            max-width: 480px;
+            width: 100%;
+            background-color: var(--color-crema);
+            min-height: 100vh;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Ocultar barra de scroll en general pero permitir scroll */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* Animación de vapor de café */
+        .steam-container {
+            position: absolute;
+            display: flex;
+            justify-content: space-around;
+            width: 40px;
+            height: 30px;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        .steam-particle {
+            width: 3px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: riseSteam 3s infinite ease-in-out;
+        }
+        .steam-particle:nth-child(2) {
+            animation-delay: 0.7s;
+            height: 18px;
+        }
+        .steam-particle:nth-child(3) {
+            animation-delay: 1.4s;
+            height: 15px;
+        }
+        @keyframes riseSteam {
+            0% {
+                transform: translateY(10px) scaleX(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+                transform: translateY(-10px) scaleX(1.2);
+            }
+            100% {
+                transform: translateY(-30px) scaleX(0.2);
+                opacity: 0;
+            }
+        }
+
+        /* Animaciones generales */
+        @keyframes float-up {
+            0% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .animate-float-up {
+            animation: float-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Corazón flotante cuando se pulsa favoritos */
+        @keyframes favHeart {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.9;
+                transform: translate(-50%, -100%) scale(1.3);
+            }
+            100% {
+                transform: translate(-50%, -180%) scale(0.8);
+                opacity: 0;
+            }
+        }
+        .heart-float {
+            position: absolute;
+            animation: favHeart 0.8s ease-out forwards;
+            pointer-events: none;
+            color: #C85C5C;
+        }
+
+        /* Estilo para las transiciones suaves */
+        .smooth-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Efecto de pulso estético para indicador de abierto */
+        .pulse-light {
+            box-shadow: 0 0 0 0 rgba(74, 117, 72, 0.7);
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            70% {
+                box-shadow: 0 0 0 8px rgba(74, 117, 72, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(74, 117, 72, 0);
+            }
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen md:py-6 overflow-x-hidden md:overflow-y-auto">
+
+    <div class="mobile-viewport relative flex flex-col justify-between overflow-hidden md:rounded-[36px] md:border-[8px] md:border-stone-800">
+        
+        <!-- HEADER / BANNER DE BIENVENIDA -->
+        <header class="relative w-full h-72 flex flex-col justify-end p-6 overflow-hidden">
+            <!-- Imagen de fondo estética con gradiente -->
+            <img id="header-bg" src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?q=80&w=1000&auto=format&fit=crop" 
+                 alt="Café de Especialidad" 
+                 class="absolute inset-0 w-full h-full object-cover smooth-transition brightness-[0.7] transform scale-105"
+                 onerror="this.src='https://placehold.co/600x400/3B4D3A/F9F6F0?text=Cafe+Martinez'">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#242921] via-transparent to-black/30"></div>
+            
+            <!-- Efecto de vapor interactivo arriba de la taza ficticia -->
+            <div class="steam-container">
+                <div class="steam-particle"></div>
+                <div class="steam-particle"></div>
+                <div class="steam-particle"></div>
+            </div>
+
+            <!-- Datos de contacto y horario rápido -->
+            <div class="relative z-10 flex flex-col gap-1.5 text-[#F9F6F0]">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 pulse-light"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Abierto Ahora</span>
+                </div>
+                <h1 class="text-4xl font-serif font-semibold tracking-wide text-white drop-shadow-sm">Café Martínez</h1>
+                <p class="text-sm font-light text-stone-300 italic">Especialidad, brunch casero y momentos dulces.</p>
+                <div class="flex items-center gap-4 mt-2 text-xs text-stone-300">
+                    <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-stone-400"></i> Palermo, CABA</span>
+                    <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-stone-400"></i> Todos los días 8 a 20 hs</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- BUSCADOR Y SELECCIÓN DE CATEGORÍAS -->
+        <section class="sticky top-0 z-20 bg-[#F9F6F0] shadow-sm py-4 px-5 flex flex-col gap-4 border-b border-stone-200">
+            <!-- Buscador -->
+            <div class="relative flex items-center">
+                <i data-lucide="search" class="absolute left-3.5 w-4 h-4 text-stone-400 pointer-events-none"></i>
+                <input id="search-input" type="text" placeholder="¿Qué se te antoja hoy?..." 
+                       class="w-full bg-stone-100 text-stone-800 text-sm pl-10 pr-4 py-2.5 rounded-full border border-transparent focus:outline-none focus:border-[#3B4D3A] focus:bg-white smooth-transition">
+                <button id="clear-search" class="absolute right-3.5 text-stone-400 hover:text-stone-600 hidden">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Categorías con Sliding Pill -->
+            <div class="relative flex overflow-x-auto gap-2 pb-1 scrollbar-none" id="category-container">
+                <button onclick="filterCategory('all', this)" class="category-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wide smooth-transition bg-[#3B4D3A] text-[#F9F6F0] shadow-sm">
+                    Todos
+                </button>
+                <button onclick="filterCategory('cafe', this)" class="category-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wide smooth-transition bg-stone-100 text-stone-600 hover:bg-stone-200">
+                    Café
+                </button>
+                <button onclick="filterCategory('brunch', this)" class="category-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wide smooth-transition bg-stone-100 text-stone-600 hover:bg-stone-200">
+                    Brunch
+                </button>
+                <button onclick="filterCategory('dulce', this)" class="category-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wide smooth-transition bg-stone-100 text-stone-600 hover:bg-stone-200">
+                    Dulces
+                </button>
+                <button onclick="filterCategory('favorites', this)" class="category-btn flex items-center gap-1 px-5 py-2 rounded-full text-xs font-semibold tracking-wide smooth-transition bg-stone-100 text-stone-600 hover:bg-stone-200">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-red-400"></i> Favoritos
+                </button>
+            </div>
+        </section>
+
+        <main class="flex-1 px-5 py-4 space-y-8 overflow-y-auto" style="max-height: calc(100vh - 430px);">
+            <!-- Grupo de Café -->
+            <div id="section-cafe" class="menu-section space-y-4">
+                <div class="flex items-center justify-between border-b border-stone-200 pb-1">
+                    <h3 class="font-serif text-xl font-bold text-[#3B4D3A]">Nuestros Cafés</h3>
+                    <span class="text-xs text-stone-400 font-light">Especialidad arábica</span>
+                </div>
+                <div class="grid gap-4" id="grid-cafe"></div>
+            </div>
+
+            <!-- Grupo de Brunch -->
+            <div id="section-brunch" class="menu-section space-y-4">
+                <div class="flex items-center justify-between border-b border-stone-200 pb-1">
+                    <h3 class="font-serif text-xl font-bold text-[#3B4D3A]">Brunch All Day</h3>
+                    <span class="text-xs text-stone-400 font-light">Frescos e ingredientes locales</span>
+                </div>
+                <div class="grid gap-4" id="grid-brunch"></div>
+            </div>
+
+            <!-- Grupo de Dulces -->
+            <div id="section-dulce" class="menu-section space-y-4">
+                <div class="flex items-center justify-between border-b border-stone-200 pb-1">
+                    <h3 class="font-serif text-xl font-bold text-[#3B4D3A]">Pastelería Dulce</h3>
+                    <span class="text-xs text-stone-400 font-light">Horneado artesanalmente</span>
+                </div>
+                <div class="grid gap-4" id="grid-dulce"></div>
+            </div>
+
+            <!-- Estado vacío cuando no hay resultados de búsqueda -->
+            <div id="empty-state" class="hidden text-center py-12 flex flex-col items-center justify-center gap-3">
+                <div class="p-4 bg-stone-100 rounded-full text-stone-400">
+                    <i data-lucide="search-x" class="w-10 h-10"></i>
+                </div>
+                <h4 class="font-serif text-lg font-semibold text-stone-700">No encontramos resultados</h4>
+                <p class="text-xs text-stone-500 max-w-xs">Intenta buscando otra delicia o cambia de categoría.</p>
+                <button onclick="resetSearch()" class="mt-2 text-xs font-semibold text-[#3B4D3A] underline">Ver toda la carta</button>
+            </div>
+        </main>
+
+        <footer class="bg-[#242921] text-[#F9F6F0] p-5 space-y-4 relative z-20">
+            <!-- Barra de Resumen / Carrito Activo -->
+            <div id="cart-dock" class="hidden animate-float-up bg-[#3B4D3A] rounded-2xl p-4 flex items-center justify-between shadow-lg border border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="relative bg-white/15 p-2 rounded-xl">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-300"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                    </div>
+                    <div>
+                        <p class="text-xs text-emerald-100 font-medium">Pedido listo para armar</p>
+                        <p id="cart-total" class="text-lg font-semibold text-white">$0</p>
+                    </div>
+                </div>
+                <button onclick="toggleCartModal(true)" class="bg-[#F9F6F0] text-[#3B4D3A] hover:bg-white text-xs font-bold px-4 py-2.5 rounded-xl smooth-transition flex items-center gap-1.5 shadow-md">
+                    Ver Pedido <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Botones Sociales y WhatsApp -->
+            <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-center text-xs text-stone-400">
+                    <p>© 2026 Café Martínez. Todo casero.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="hover:text-[#F9F6F0] smooth-transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#" class="hover:text-[#F9F6F0] smooth-transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <!-- Botón de WhatsApp Principal -->
+                <a id="whatsapp-btn" href="https://wa.me/5491122334455?text=Hola!%20Quiero%20consultar%20el%20menú" target="_blank" 
+                   class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-black font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 smooth-transition shadow-lg transform active:scale-95">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.988 3.3 1.488 5.35 1.489 5.514 0 10.003-4.487 10.006-10 .002-2.67-1.025-5.18-2.885-7.043C17.262 1.777 14.762.751 12.01.751c-5.515 0-10.004 4.487-10.008 10-.001 1.93.483 3.827 1.4 5.484L2.356 21.6l5.474-1.432z"></path>
+                    </svg>
+                    <span>Hacer Pedido por WhatsApp</span>
+                </a>
+            </div>
+        </footer>
+
+
+        <!-- MODAL DETALLE DE PRODUCTO (Bottom Sheet) -->
+        <div id="product-modal" class="fixed inset-0 bg-black/60 z-50 flex items-end justify-center hidden opacity-0 transition-opacity duration-300">
+            <div class="bg-[#F9F6F0] w-full max-w-[480px] rounded-t-[32px] overflow-hidden shadow-2xl transform translate-y-full transition-transform duration-300 flex flex-col max-h-[90vh]">
+                <!-- Control de arrastre visual -->
+                <div class="w-full flex justify-center py-3">
+                    <div class="w-12 h-1 bg-stone-300 rounded-full"></div>
+                </div>
+                
+                <div class="overflow-y-auto px-6 pb-6 space-y-5">
+                    <!-- Imagen destacada del producto en el modal -->
+                    <div class="relative w-full h-52 rounded-2xl overflow-hidden shadow-sm">
+                        <img id="modal-product-img" src="" alt="" class="w-full h-full object-cover">
+                        <button onclick="toggleModalFav()" class="absolute top-4 right-4 bg-white/85 hover:bg-white p-2.5 rounded-full shadow-md text-stone-700 smooth-transition">
+                            <i id="modal-fav-icon" data-lucide="heart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Detalles del título y precio -->
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span id="modal-product-tag" class="text-[10px] font-bold uppercase tracking-wider text-[#3B4D3A] bg-[#E7E3D4] px-2.5 py-1 rounded-full">Destacado</span>
+                            <h2 id="modal-product-name" class="font-serif text-2xl font-bold text-[#242921] mt-2">Nombre</h2>
+                        </div>
+                        <span id="modal-product-price" class="text-xl font-bold text-[#3B4D3A] bg-[#3B4D3A]/10 px-3 py-1.5 rounded-xl">$0</span>
+                    </div>
+
+                    <p id="modal-product-desc" class="text-sm text-stone-600 leading-relaxed font-light">Descripción del plato</p>
+
+                    <!-- Opciones de Personalización (Solo para Café y Brunch) -->
+                    <div class="space-y-4 pt-2">
+                        <div id="custom-option-milk" class="space-y-2">
+                            <label class="text-xs font-bold text-[#242921] uppercase tracking-wider block">Opciones de Leche</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="border-2 border-[#3B4D3A] bg-[#3B4D3A]/5 rounded-xl p-3 flex items-center gap-2 cursor-pointer smooth-transition text-xs font-medium text-stone-800">
+                                    <input type="radio" name="milk" value="Leche Entera" checked class="accent-[#3B4D3A]"> Leche Entera
+                                </label>
+                                <label class="border-2 border-stone-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer smooth-transition text-xs font-medium text-stone-600 hover:border-[#3B4D3A]/40">
+                                    <input type="radio" name="milk" value="Leche de Almendras (+$500)" class="accent-[#3B4D3A]"> Almendras (+500)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-[#242921] uppercase tracking-wider block">Notas Especiales</label>
+                            <textarea id="modal-custom-notes" rows="2" placeholder="Ej: sin azúcar, edulcorante, tostadas bien crujientes..." class="w-full text-stone-800 bg-stone-100/80 border border-transparent rounded-xl p-3 text-xs focus:outline-none focus:bg-white focus:border-[#3B4D3A] smooth-transition resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Cantidad y Añadir al Pedido -->
+                    <div class="flex items-center justify-between gap-4 pt-4 border-t border-stone-200">
+                        <div class="flex items-center gap-1 bg-stone-100 p-1.5 rounded-xl border border-stone-200">
+                            <button onclick="adjustModalQty(-1)" class="w-8 h-8 rounded-lg flex items-center justify-center text-stone-600 hover:bg-stone-200 smooth-transition"><i data-lucide="minus" class="w-4 h-4"></i></button>
+                            <span id="modal-qty" class="w-8 text-center text-sm font-bold text-stone-800">1</span>
+                            <button onclick="adjustModalQty(1)" class="w-8 h-8 rounded-lg flex items-center justify-center text-stone-600 hover:bg-stone-200 smooth-transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                        </div>
+                        <button onclick="addModalItemToCart()" class="flex-1 bg-[#3B4D3A] hover:bg-[#242921] text-white py-3 px-6 rounded-xl font-bold text-xs tracking-wider uppercase smooth-transition flex items-center justify-center gap-2 shadow-md">
+                            Agregar al Pedido <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL CARRITO DE COMPRAS COMPLETO (Bottom Sheet) -->
+        <div id="cart-modal" class="fixed inset-0 bg-black/60 z-50 flex items-end justify-center hidden opacity-0 transition-opacity duration-300">
+            <div class="bg-[#F9F6F0] w-full max-w-[480px] rounded-t-[32px] overflow-hidden shadow-2xl transform translate-y-full transition-transform duration-300 flex flex-col max-h-[85vh]">
+                <div class="w-full flex justify-center py-3">
+                    <div class="w-12 h-1 bg-stone-300 rounded-full"></div>
+                </div>
+
+                <div class="px-6 pb-6 space-y-4 flex-1 flex flex-col overflow-hidden">
+                    <div class="flex justify-between items-center border-b border-stone-200 pb-3">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-5 h-5 text-[#3B4D3A]"></i>
+                            <h2 class="font-serif text-xl font-bold text-[#242921]">Tu Pedido</h2>
+                        </div>
+                        <button onclick="toggleCartModal(false)" class="text-stone-400 hover:text-stone-600">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Lista de Ítems en Carrito -->
+                    <div id="cart-items-list" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+
+                    <!-- Resumen de Costos -->
+                    <div class="space-y-2 pt-3 border-t border-stone-200">
+                        <div class="flex justify-between text-xs text-stone-500">
+                            <span>Subtotal</span>
+                            <span id="cart-summary-subtotal">$0</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-stone-500">
+                            <span>Adicionales leche / extras</span>
+                            <span id="cart-summary-extras">$0</span>
+                        </div>
+                        <div class="flex justify-between text-base font-bold text-[#242921]">
+                            <span>Total Estimado</span>
+                            <span id="cart-summary-total">$0</span>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Envío de Pedido -->
+                    <button onclick="sendOrderToWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-black font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 smooth-transition shadow-lg transform active:scale-95 text-xs uppercase tracking-wider">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.988 3.3 1.488 5.35 1.489 5.514 0 10.003-4.487 10.006-10 .002-2.67-1.025-5.18-2.885-7.043C17.262 1.777 14.762.751 12.01.751c-5.515 0-10.004 4.487-10.008 10-.001 1.93.483 3.827 1.4 5.484L2.356 21.6l5.474-1.432z"></path>
+                        </svg>
+                        <span>Confirmar Pedido WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOTIFICACIÓN INTEGRADA (Toast) -->
+        <div id="toast-notification" class="absolute bottom-28 left-4 right-4 bg-[#3B4D3A] text-white py-3 px-5 rounded-xl shadow-lg flex items-center justify-between text-xs z-40 transform translate-y-20 opacity-0 pointer-events-none smooth-transition">
+            <span id="toast-message" class="font-medium">¡Producto agregado al brunch!</span>
+            <i data-lucide="check" class="w-4 h-4 text-emerald-300"></i>
+        </div>
+
+    </div>
+
+    <script>
+        // Catálogo de Productos Completo
+        const products = [
+            {
+                id: 'cafe-1',
+                name: 'Espresso',
+                category: 'cafe',
+                price: 3500,
+                desc: 'Intenso, con cuerpo y notas aromáticas de chocolate amargo, perfecto para despertar los sentidos.',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400&auto=format&fit=crop',
+                diet: ['Gluten Free', 'Vegan']
+            },
+            {
+                id: 'cafe-2',
+                name: 'Capuccino',
+                category: 'cafe',
+                price: 4200,
+                desc: 'Clásico espresso balanceado con leche vaporizada extra sedosa y una delicada corona de cacao en polvo.',
+                image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=400&auto=format&fit=crop',
+                diet: []
+            },
+            {
+                id: 'cafe-3',
+                name: 'Latte',
+                category: 'cafe',
+                price: 4500,
+                desc: 'Suave espresso servido con una generosa cantidad de leche emulsionada artesanalmente.',
+                image: 'https://images.unsplash.com/photo-1541167760-751d74d41948?q=80&w=400&auto=format&fit=crop',
+                diet: []
+            },
+            {
+                id: 'brunch-1',
+                name: 'Avocado Toast',
+                category: 'brunch',
+                price: 8500,
+                desc: 'Pan tostado de masa madre, palta fresca aplastada, huevo de campo soft cocido a la perfección y mix crujiente de semillas orgánicas.',
+                image: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?q=80&w=400&auto=format&fit=crop',
+                diet: ['Recomendado']
+            },
+            {
+                id: 'brunch-2',
+                name: 'Huevos Benedictinos',
+                category: 'brunch',
+                price: 9800,
+                desc: 'Huevos pochados servidos sobre un muffin inglés recién tostado, bacon crocante bañado con nuestra mítica salsa holandesa casera.',
+                image: 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=400&auto=format&fit=crop',
+                diet: ['Especialidad']
+            },
+            {
+                id: 'brunch-3',
+                name: 'Bowl de Açaí',
+                category: 'brunch',
+                price: 7200,
+                desc: 'Açaí premium emulsionado helado, acompañado de granola artesanal elaborada en casa, frutas frescas de estación y láminas de coco tostado.',
+                image: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?q=80&w=400&auto=format&fit=crop',
+                diet: ['Vegan', 'Gluten Free']
+            },
+            {
+                id: 'dulce-1',
+                name: 'Croissant Francés',
+                category: 'dulce',
+                price: 3800,
+                desc: 'Pieza de hojaldre estilo parisino con 100% manteca premium, crujiente por fuera y aireado en su interior.',
+                image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&auto=format&fit=crop',
+                diet: []
+            },
+            {
+                id: 'dulce-2',
+                name: 'New York Cheesecake',
+                category: 'dulce',
+                price: 5500,
+                desc: 'Horneado lento, textura súper cremosa con una base crujiente de galletas y un coulis fresco de frutos rojos de la Patagonia.',
+                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=400&auto=format&fit=crop',
+                diet: ['Destacado']
+            }
+        ];
+
+        // Estado del Carrito y Favoritos
+        let cart = [];
+        let favorites = JSON.parse(localStorage.getItem('cafe_martinez_favorites')) || [];
+        let selectedProduct = null;
+        let currentFilter = 'all';
+
+        // Inicialización
+        window.onload = function() {
+            lucide.createIcons();
+            renderMenu();
+            initSearch();
+            updateFavoritesUI();
+        };
+
+        function renderMenu(searchQuery = '') {
+            const grids = {
+                cafe: document.getElementById('grid-cafe'),
+                brunch: document.getElementById('grid-brunch'),
+                dulce: document.getElementById('grid-dulce')
+            };
+
+            // Limpiar grids
+            Object.values(grids).forEach(grid => grid.innerHTML = '');
+
+            // Mostrar secciones principales por defecto
+            document.querySelectorAll('.menu-section').forEach(sec => sec.classList.remove('hidden'));
+            document.getElementById('empty-state').classList.add('hidden');
+
+            let displayedCount = 0;
+
+            products.forEach(p => {
+                // Filtro de búsqueda
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+                
+                // Filtro de categoría
+                let matchesCategory = true;
+                if (currentFilter !== 'all') {
+                    if (currentFilter === 'favorites') {
+                        matchesCategory = favorites.includes(p.id);
+                    } else {
+                        matchesCategory = p.category === currentFilter;
+                    }
+                }
+
+                if (matchesSearch && matchesCategory) {
+                    displayedCount++;
+                    const isFav = favorites.includes(p.id);
+                    const itemHTML = `
+                        <div class="bg-white rounded-2xl p-3 flex gap-3 shadow-sm hover:shadow-md transition-all duration-300 relative group border border-stone-100/50">
+                            <!-- Foto del plato -->
+                            <div class="relative w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer" onclick="openProductModal('${p.id}')">
+                                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 smooth-transition" onerror="this.src='https://placehold.co/150x150/E7E3D4/242921?text=${p.name}'">
+                            </div>
+                            
+                            <!-- Información descriptiva -->
+                            <div class="flex flex-col justify-between flex-1">
+                                <div class="cursor-pointer" onclick="openProductModal('${p.id}')">
+                                    <div class="flex justify-between items-start">
+                                        <h4 class="font-serif font-bold text-stone-800 text-sm md:text-base leading-tight group-hover:text-[#3B4D3A] transition-colors">${p.name}</h4>
+                                    </div>
+                                    <p class="text-xs text-stone-500 font-light mt-1 line-clamp-2">${p.desc}</p>
+                                </div>
+                                
+                                <div class="flex items-center justify-between mt-1.5">
+                                    <span class="text-sm font-bold text-[#3B4D3A] font-serif">$${p.price.toLocaleString('es-AR')}</span>
+                                    
+                                    <!-- Botones de Acción -->
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="toggleFavorite('${p.id}', event)" class="p-1.5 rounded-full hover:bg-stone-100 transition-colors text-stone-400 hover:text-[#C85C5C]">
+                                            <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-red-500 text-red-500' : ''}"></i>
+                                        </button>
+                                        <button onclick="openProductModal('${p.id}')" class="bg-[#3B4D3A] text-white p-1.5 rounded-xl hover:bg-[#242921] transition-colors shadow-sm">
+                                            <i data-lucide="plus" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    grids[p.category].insertAdjacentHTML('beforeend', itemHTML);
+                }
+            });
+
+            // Re-renderizar iconos de Lucide cargados dinámicamente
+            lucide.createIcons();
+
+            // Ocultar o mostrar secciones si no tienen productos correspondientes
+            Object.keys(grids).forEach(key => {
+                const section = document.getElementById(`section-${key}`);
+                if (grids[key].children.length === 0) {
+                    section.classList.add('hidden');
+                }
+            });
+
+            // Estado de lista vacía
+            if (displayedCount === 0) {
+                document.getElementById('empty-state').classList.remove('hidden');
+            }
+        }
+
+        function filterCategory(category, buttonElement) {
+            currentFilter = category;
+            
+            // Actualizar clases de los botones de categorías
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.className = 'category-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wide smooth-transition bg-stone-100 text-stone-600 hover:bg-stone-200';
+            });
+            buttonElement.className = 'category-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wide smooth-transition bg-[#3B4D3A] text-[#F9F6F0] shadow-sm';
+
+            // Animación del banner según categoría para dar dinamismo
+            const headerBg = document.getElementById('header-bg');
+            if (category === 'cafe') {
+                headerBg.src = "https://images.unsplash.com/photo-1541167760-751d74d41948?q=80&w=1000&auto=format&fit=crop";
+            } else if (category === 'brunch') {
+                headerBg.src = "https://images.unsplash.com/photo-1603046891744-1f76eb10aec1?q=80&w=1000&auto=format&fit=crop";
+            } else if (category === 'dulce') {
+                headerBg.src = "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=1000&auto=format&fit=crop";
+            } else {
+                headerBg.src = "https://images.unsplash.com/photo-1497515114629-f71d768fd07c?q=80&w=1000&auto=format&fit=crop";
+            }
+
+            renderMenu(document.getElementById('search-input').value);
+        }
+
+        // Búsqueda inteligente interactiva
+        function initSearch() {
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value;
+                if (query.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+                renderMenu(query);
+            });
+
+            clearBtn.addEventListener('click', () => {
+                resetSearch();
+            });
+        }
+
+        function resetSearch() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.value = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            renderMenu();
+        }
+
+        function toggleFavorite(productId, event) {
+            if (event) event.stopPropagation();
+
+            const idx = favorites.indexOf(productId);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+            } else {
+                favorites.push(productId);
+                if (event) createHeartParticle(event);
+            }
+
+            localStorage.setItem('cafe_martinez_favorites', JSON.stringify(favorites));
+            updateFavoritesUI();
+            renderMenu(document.getElementById('search-input').value);
+        }
+
+        function createHeartParticle(e) {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+            
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 800);
+        }
+
+        function updateFavoritesUI() {
+            // Actualiza contador de favoritos si fuese necesario o estado de botones activos
+        }
+
+        function openProductModal(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            if (!selectedProduct) return;
+
+            // Llenar contenido del modal
+            document.getElementById('modal-product-img').src = selectedProduct.image;
+            document.getElementById('modal-product-name').textContent = selectedProduct.name;
+            document.getElementById('modal-product-price').textContent = `$${selectedProduct.price.toLocaleString('es-AR')}`;
+            document.getElementById('modal-product-desc').textContent = selectedProduct.desc;
+            document.getElementById('modal-qty').textContent = '1';
+            document.getElementById('modal-custom-notes').value = '';
+
+            // Mostrar u ocultar opciones específicas de leche según la categoría
+            const milkOptions = document.getElementById('custom-option-milk');
+            if (selectedProduct.category === 'cafe') {
+                milkOptions.classList.remove('hidden');
+                document.querySelector('input[name="milk"][value="Leche Entera"]').checked = true;
+            } else {
+                milkOptions.classList.add('hidden');
+            }
+
+            // Actualizar etiqueta
+            const tag = document.getElementById('modal-product-tag');
+            if (selectedProduct.diet && selectedProduct.diet.length > 0) {
+                tag.textContent = selectedProduct.diet[0];
+                tag.classList.remove('hidden');
+            } else {
+                tag.classList.add('hidden');
+            }
+
+            // Actualizar ícono favorito en modal
+            const isFav = favorites.includes(selectedProduct.id);
+            const favIcon = document.getElementById('modal-fav-icon');
+            if (isFav) {
+                favIcon.className = "w-5 h-5 text-red-500 fill-red-500";
+            } else {
+                favIcon.className = "w-5 h-5 text-stone-600";
+            }
+
+            // Mostrar modal con animaciones fluidas
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('.transform').classList.remove('translate-y-full');
+            }, 50);
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('.transform').classList.add('translate-y-full');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        // Control del fondo del modal al hacer clic por fuera
+        document.getElementById('product-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeProductModal();
+        });
+
+        function toggleModalFav() {
+            if (!selectedProduct) return;
+            toggleFavorite(selectedProduct.id);
+            const isFav = favorites.includes(selectedProduct.id);
+            const favIcon = document.getElementById('modal-fav-icon');
+            if (isFav) {
+                favIcon.className = "w-5 h-5 text-red-500 fill-red-500";
+            } else {
+                favIcon.className = "w-5 h-5 text-stone-600";
+            }
+        }
+
+        function adjustModalQty(val) {
+            const qtySpan = document.getElementById('modal-qty');
+            let current = parseInt(qtySpan.textContent);
+            current += val;
+            if (current < 1) current = 1;
+            qtySpan.textContent = current;
+        }
+
+        function addModalItemToCart() {
+            if (!selectedProduct) return;
+
+            const qty = parseInt(document.getElementById('modal-qty').textContent);
+            const notes = document.getElementById('modal-custom-notes').value.trim();
+            
+            let extraPrice = 0;
+            let customTitle = '';
+            
+            // Opciones especiales de leche
+            if (selectedProduct.category === 'cafe') {
+                const selectedMilk = document.querySelector('input[name="milk"]:checked').value;
+                if (selectedMilk.includes('Almendras')) {
+                    extraPrice = 500;
+                    customTitle = 'Leche de Almendras';
+                } else {
+                    customTitle = 'Leche Entera';
+                }
+            }
+
+            // Añadir o actualizar en el carrito
+            cart.push({
+                product: selectedProduct,
+                qty: qty,
+                notes: notes,
+                customTitle: customTitle,
+                extraPrice: extraPrice,
+                totalPrice: (selectedProduct.price + extraPrice) * qty
+            });
+
+            showToast(`¡Agregado al pedido! ${qty}x ${selectedProduct.name}`);
+            closeProductModal();
+            updateCartDock();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-20', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-20', 'pointer-events-none');
+            }, 2500);
+        }
+
+        function updateCartDock() {
+            const dock = document.getElementById('cart-dock');
+            const badge = document.getElementById('cart-badge');
+            const totalText = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                dock.classList.add('hidden');
+                return;
+            }
+
+            dock.classList.remove('hidden');
+            const totalQty = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            const totalPrice = cart.reduce((acc, curr) => acc + curr.totalPrice, 0);
+
+            badge.textContent = totalQty;
+            totalText.textContent = `$${totalPrice.toLocaleString('es-AR')}`;
+        }
+
+        function toggleCartModal(show) {
+            const modal = document.getElementById('cart-modal');
+            if (show) {
+                renderCartItems();
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modal.querySelector('.transform').classList.remove('translate-y-full');
+                }, 50);
+            } else {
+                modal.classList.add('opacity-0');
+                modal.querySelector('.transform').classList.add('translate-y-full');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        document.getElementById('cart-modal').addEventListener('click', function(e) {
+            if (e.target === this) toggleCartModal(false);
+        });
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-list');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-stone-500">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto text-stone-300 mb-2"></i>
+                        <p class="text-sm font-semibold">Tu carrito de brunch está vacío</p>
+                        <p class="text-xs text-stone-400">¡Explora nuestra carta y agrega delicias!</p>
+                    </div>
+                `;
+                document.getElementById('cart-summary-subtotal').textContent = '$0';
+                document.getElementById('cart-summary-extras').textContent = '$0';
+                document.getElementById('cart-summary-total').textContent = '$0';
+                lucide.createIcons();
+                return;
+            }
+
+            let subtotal = 0;
+            let extras = 0;
+
+            cart.forEach((item, index) => {
+                subtotal += item.product.price * item.qty;
+                extras += item.extraPrice * item.qty;
+
+                const itemHTML = `
+                    <div class="bg-white p-3 rounded-xl border border-stone-200/50 flex justify-between items-center gap-3">
+                        <div class="flex-1">
+                            <h5 class="text-xs font-bold text-stone-800">${item.product.name}</h5>
+                            <p class="text-[10px] text-stone-400 font-light mt-0.5">${item.customTitle ? item.customTitle : 'Porción clásica'}</p>
+                            ${item.notes ? `<p class="text-[10px] text-amber-600 bg-amber-50 rounded px-1.5 py-0.5 inline-block mt-1 font-medium">Nota: ${item.notes}</p>` : ''}
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center gap-1.5 bg-stone-100 px-2 py-1 rounded-lg">
+                                <button onclick="adjustCartQty(${index}, -1)" class="text-stone-500 hover:text-stone-800"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                                <span class="text-xs font-bold text-stone-800 w-4 text-center">${item.qty}</span>
+                                <button onclick="adjustCartQty(${index}, 1)" class="text-stone-500 hover:text-stone-800"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                            <span class="text-xs font-bold text-[#3B4D3A] font-serif w-16 text-right">$${item.totalPrice.toLocaleString('es-AR')}</span>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', itemHTML);
+            });
+
+            document.getElementById('cart-summary-subtotal').textContent = `$${subtotal.toLocaleString('es-AR')}`;
+            document.getElementById('cart-summary-extras').textContent = `$${extras.toLocaleString('es-AR')}`;
+            document.getElementById('cart-summary-total').textContent = `$${(subtotal + extras).toLocaleString('es-AR')}`;
+
+            lucide.createIcons();
+        }
+
+        function adjustCartQty(index, val) {
+            cart[index].qty += val;
+            if (cart[index].qty < 1) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].totalPrice = (cart[index].product.price + cart[index].extraPrice) * cart[index].qty;
+            }
+            updateCartDock();
+            renderCartItems();
+        }
+
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) return;
+
+            const phone = "5491122334455"; // Número ficticio editable por el dueño del local
+            let message = "☕ *NUEVO PEDIDO - CAFÉ MARTÍNEZ* 🥐\n\n";
+            message += "Hola, me gustaría encargar el siguiente menú de brunch:\n\n";
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                message += `*${item.qty}x ${item.product.name}* `;
+                message += `(_$${item.product.price.toLocaleString('es-AR')}_)\n`;
+                if (item.customTitle) {
+                    message += `  • Opción: ${item.customTitle}\n`;
+                }
+                if (item.notes) {
+                    message += `  • Nota: "${item.notes}"\n`;
+                }
+                message += `  *Subtotal: $${item.totalPrice.toLocaleString('es-AR')}*\n\n`;
+                total += item.totalPrice;
+            });
+
+            message += `------------------------------------\n`;
+            message += `💰 *TOTAL ESTIMADO: $${total.toLocaleString('es-AR')}*\n\n`;
+            message += `¡Muchas gracias! Espero confirmación del tiempo de demora del pedido. 👋`;
+
+            const encodedText = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phone}?text=${encodedText}`;
+
+            // Abrir WhatsApp en pestaña nueva
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
